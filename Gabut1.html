@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="GabutSphere - Portofolio Interaktif & Kumpulan Tools Seru oleh Kafha Maulia Sovamena. Jelajahi CV interaktif, mainkan canvas partikel, roda keputusan, dan quiz seru!">
+    <meta name="author" content="Kafha Maulia Sovamena">
+    <title>GabutSphere | Kafha Maulia Sovamena - Portofolio & Tools Interaktif</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme">
+    <!-- Background Canvas for Hero Particles -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Floating Navigation Bar -->
+    <header class="navbar-container">
+        <nav class="navbar glass-panel" id="main-nav">
+            <a href="#home" class="nav-logo">
+                <span class="logo-accent">&lt;</span>Kafha<span class="logo-accent">.dev /&gt;</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active" id="link-home"><i class="fa-solid fa-house"></i> Home</a>
+                </li>
+                <li><a href="#about" class="nav-link" id="link-about"><i class="fa-solid fa-user"></i> About & CV</a>
+                </li>
+                <li><a href="#tools" class="nav-link" id="link-tools"><i class="fa-solid fa-toolbox"></i> Tools</a></li>
+                <li><a href="#contact" class="nav-link" id="link-contact"><i class="fa-solid fa-envelope"></i>
+                        Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="theme-toggle" class="btn-icon glass-card" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                    <i class="fa-solid fa-sun sun-icon"></i>
+                </button>
+                <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Open Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main>
+        <!-- Home / Hero Section -->
+        <section id="home" class="section hero-section active-section">
+            <div class="hero-content">
+                <div class="hero-badge glass-card fade-in">
+                    <span class="pulse-dot"></span> Selamat Datang di GabutSphere
+                </div>
+                <h1 class="hero-title slide-up">
+                    Kreativitas Tanpa Batas di <span class="gradient-text">Waktu Luang</span>
+                </h1>
+                <p class="hero-subtitle slide-up-delay-1">
+                    Halo, saya <strong id="profile-name-hero">Kafha Maulia Sovamena</strong>. Di sini saya membagikan
+                    eksplorasi engineering saya, CV interaktif, dan aneka tools eksperimental menarik yang dibuat khusus
+                    untuk bersenang-senang.
+                </p>
+                <div class="hero-actions slide-up-delay-2">
+                    <a href="#about" class="btn btn-primary" id="cta-cv">
+                        <i class="fa-solid fa-file-invoice"></i> Lihat Portofolio
+                    </a>
+                    <a href="#tools" class="btn btn-outline" id="cta-tools">
+                        <i class="fa-solid fa-gamepad"></i> Coba Interactive Tools
+                    </a>
+                </div>
+            </div>
+            <div class="hero-scroll-indicator">
+                <a href="#about" aria-label="Scroll to About">
+                    <span class="mouse-icon"><span class="wheel"></span></span>
+                </a>
+            </div>
+        </section>
+
+        <!-- About & CV Section -->
+        <section id="about" class="section about-section">
+            <div class="section-header">
+                <span class="section-tag">01. Profil & Karir</span>
+                <h2>Tentang Saya & Portofolio</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <div class="about-grid">
+                <!-- Personal Info Card -->
+                <div class="about-card glass-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <span id="avatar-fallback">K</span>
+                        </div>
+                        <div class="profile-meta">
+                            <h3 id="profile-name">Kafha Maulia Sovamena</h3>
+                            <p id="profile-title" class="accent-text">Industrial Mechanics & Electronics Enthusiast</p>
+                            <p class="location-text"><i class="fa-solid fa-location-dot"></i> <span
+                                    id="profile-location">Bekasi, Indonesia</span></p>
+                        </div>
+                    </div>
+                    <p id="profile-bio" class="profile-bio">
+                        Siswa Mekanika Industri di SMKN 39 Jakarta yang mendalami integrasi antara hardware,
+                        microcontrollers (Arduino), dan product design engineering untuk menciptakan solusi teknologi
+                        interaktif.
+                    </p>
+                    <div class="profile-socials">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+                            class="btn-icon glass-card" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+                            class="btn-icon glass-card" aria-label="LinkedIn"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="mailto:contact@kafha.dev" class="btn-icon glass-card" aria-label="Email"><i
+                                class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <!-- Skills Visualizer -->
+                <div class="about-card glass-card">
+                    <h3>Keahlian & Teknologi</h3>
+                    <p class="section-desc">Berikut fokus bidang keahlian engineering dan pengembangan kreatif saya:</p>
+                    <div class="skills-container" id="skills-list">
+                        <!-- Dynamic Skills Go Here via app.js / Saran fallback jika JS mati: -->
+                        <div class="skill-item-fallback">
+                            <span>Mekanika Industri & Otomasi</span>
+                            <span>Microcontroller & Robotics (Arduino)</span>
+                            <span>PCB Design (KiCad) & Fusion 360</span>
+                            <span>Front-End Web Development</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CV Timeline Section -->
+            <div class="cv-container glass-card">
+                <div class="cv-header">
+                    <h3>Riwayat Perjalanan</h3>
+                    <div class="cv-tabs">
+                        <button class="cv-tab-btn active" id="tab-experience" data-tab="experience">Pengalaman /
+                            Proyek</button>
+                        <button class="cv-tab-btn" id="tab-education" data-tab="education">Pendidikan</button>
+                    </div>
+                </div>
+
+                <div class="timeline-wrapper">
+                    <div class="timeline" id="timeline-content">
+                        <!-- Dynamic Timeline Items Go Here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Showcase -->
+            <div class="projects-section">
+                <h3 class="projects-title">Proyek Unggulan</h3>
+                <div class="projects-grid" id="projects-list">
+                    <!-- Dynamic Projects Go Here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools Section -->
+        <section id="tools" class="section tools-section">
+            <div class="section-header">
+                <span class="section-tag">02. Playground</span>
+                <h2>Gabut Interactive Tools</h2>
+                <div class="header-line"></div>
+            </div>
+            <p class="section-intro">
+                Di bawah ini adalah beberapa tools interaktif dan permainan mini yang saya buat saat sedang santai.
+                Silakan coba salah satu untuk mengisi waktu luang Anda atau untuk mengenal saya secara tidak biasa!
+            </p>
+
+            <!-- Tools Dashboard -->
+            <div class="tools-grid">
+                <!-- Tool Card 1: Canvas Particles -->
+                <div class="tool-card glass-card" data-tool="particles">
+                    <div class="tool-icon-wrapper p-accent">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3>Kanvas Partikel Neon</h3>
+                    <p>Kanvas gambar interaktif beranimasi. Coret-coret dengan kursor Anda dan saksikan partikel
+                        bercahaya menari di layar.</p>
+                    <span class="tool-action-btn">Mainkan Tool <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+
+                <!-- Tool Card 2: Bio Quiz -->
+                <div class="tool-card glass-card" data-tool="quiz">
+                    <div class="tool-icon-wrapper q-accent">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </div>
+                    <h3>Seberapa Kenal Kamu?</h3>
+                    <p>Kuis trivia interaktif menyenangkan tentang kebiasaan, kesukaan, dan fakta menarik seputar diri
+                        saya. Cari tahu skormu!</p>
+                    <span class="tool-action-btn">Mainkan Tool <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+
+                <!-- Tool Card 3: Decision Wheel -->
+                <div class="tool-card glass-card" data-tool="wheel">
+                    <div class="tool-icon-wrapper w-accent">
+                        <i class="fa-solid fa-circle-notch"></i>
+                    </div>
+                    <h3>Roda Keputusan Gabut</h3>
+                    <p>Bingung mau ngapain hari ini? Masukkan opsi-opsi Anda, putar roda keputusan ini, dan biarkan
+                        takdir menentukan!</p>
+                    <span class="tool-action-btn">Mainkan Tool <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+
+                <!-- Tool Card 4: Cyberpunk Cipher -->
+                <div class="tool-card glass-card" data-tool="cipher">
+                    <div class="tool-icon-wrapper c-accent">
+                        <i class="fa-solid fa-terminal"></i>
+                    </div>
+                    <h3>Portal Sandi Rahasia</h3>
+                    <p>Enkripsi pesan penting atau dekripsi pesan rahasia yang saya tinggalkan menggunakan cipher khusus
+                        dengan UI Cyberpunk.</p>
+                    <span class="tool-action-btn">Mainkan Tool <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </div>
+
+            <!-- Active Tool Container -->
+            <div class="active-tool-display glass-panel" id="active-tool-panel">
+                <button class="close-tool-btn" id="close-tool-btn" aria-label="Close Tool">
+                    <i class="fa-solid fa-times"></i> Kembali ke Dashboard
+                </button>
+
+                <div class="tool-view-wrapper">
+                    <!-- Tool View 1: Canvas Particles -->
+                    <div class="tool-view" id="view-particles">
+                        <div class="tool-view-header">
+                            <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Kanvas Partikel Neon</h2>
+                            <p>Geser mouse atau sentuh layar untuk menggambar dengan partikel neon. Gunakan kontrol di
+                                samping untuk merubah parameter.</p>
+                        </div>
+                        <div class="particles-tool-layout">
+                            <div class="canvas-container glass-card">
+                                <canvas id="particle-drawing-canvas"></canvas>
+                            </div>
+                            <div class="canvas-controls glass-card">
+                                <h3>Kontrol Partikel</h3>
+                                <div class="control-group">
+                                    <label for="particle-color">Warna Partikel</label>
+                                    <select id="particle-color" class="custom-select">
+                                        <option value="neon-blue">Electric Blue</option>
+                                        <option value="neon-green">Toxic Green</option>
+                                        <option value="neon-magenta">Hot Magenta</option>
+                                        <option value="neon-yellow">Sun Burst</option>
+                                        <option value="rainbow">Rainbow Glow</option>
+                                    </select>
+                                </div>
+                                <div class="control-group">
+                                    <label for="particle-size">Ukuran Partikel (<span id="val-size">8</span>px)</label>
+                                    <input type="range" id="particle-size" min="2" max="25" value="8" step="1">
+                                </div>
+                                <div class="control-group">
+                                    <label for="particle-decay">Kecepatan Pudar (<span
+                                            id="val-decay">0.03</span>)</label>
+                                    <input type="range" id="particle-decay" min="0.01" max="0.1" value="0.03"
+                                        step="0.01">
+                                </div>
+                                <div class="control-group">
+                                    <label for="particle-effect">Gaya Partikel</label>
+                                    <select id="particle-effect" class="custom-select">
+                                        <option value="sparkle">Kembang Api (Sparkle)</option>
+                                        <option value="bubble">Gelembung (Float Up)</option>
+                                        <option value="orbit">Pusaran (Vortex)</option>
+                                    </select>
+                                </div>
+                                <button id="clear-canvas" class="btn btn-outline btn-full"><i
+                                        class="fa-solid fa-trash"></i> Bersihkan Kanvas</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tool View 2: Bio Quiz -->
+                    <div class="tool-view" id="view-quiz">
+                        <div class="tool-view-header">
+                            <h2><i class="fa-solid fa-circle-question"></i> Kuis: Seberapa Kenal Kamu dengan Kafha?</h2>
+                            <p>Uji pengetahuanmu dengan menjawab beberapa pertanyaan trivia interaktif di bawah!</p>
+                        </div>
+
+                        <div class="quiz-container glass-card">
+                            <!-- Welcome Quiz State -->
+                            <div id="quiz-start-state" class="quiz-state active-state">
+                                <i class="fa-solid fa-graduation-cap quiz-hero-icon"></i>
+                                <h3>Siap Menerima Tantangan?</h3>
+                                <p>Kuis ini terdiri dari beberapa pertanyaan seputar kepribadian, preferensi kuliner,
+                                    dunia IoT/coding, dan fakta unik Kafha.</p>
+                                <button id="start-quiz-btn" class="btn btn-primary">Mulai Kuis Sekarang</button>
+                            </div>
+
+                            <!-- Active Question State -->
+                            <div id="quiz-question-state" class="quiz-state">
+                                <div class="quiz-progress-bar-wrapper">
+                                    <div class="quiz-progress" id="quiz-progress-fill"></div>
+                                </div>
+                                <div class="quiz-question-meta">
+                                    <span id="question-number">Pertanyaan 1 dari 5</span>
+                                    <span class="quiz-timer" id="quiz-timer"><i class="fa-solid fa-clock"></i> <span
+                                            id="timer-sec">15</span>s</span>
+                                </div>
+                                <h3 id="question-text">Teks pertanyaan diletakkan di sini?</h3>
+                                <div class="quiz-options" id="quiz-options-list">
+                                    <!-- Dynamic Options Button here -->
+                                </div>
+                            </div>
+
+                            <!-- Result State -->
+                            <div id="quiz-result-state" class="quiz-state">
+                                <div class="quiz-score-badge" id="quiz-badge">
+                                    <span class="score-number" id="quiz-final-score">80</span>
+                                    <span class="score-label">Skor Kamu</span>
+                                </div>
+                                <h3 id="quiz-result-title">Hebat! Kamu Cukup Kenal Dengan Kafha</h3>
+                                <p id="quiz-result-desc">Deskripsi hasil berdasarkan skor di sini.</p>
+                                <div class="quiz-result-actions">
+                                    <button id="retry-quiz-btn" class="btn btn-outline"><i
+                                            class="fa-solid fa-rotate-right"></i> Coba Lagi</button>
+                                    <button id="share-quiz-btn" class="btn btn-primary"><i
+                                            class="fa-solid fa-share-nodes"></i> Bagikan Hasil</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tool View 3: Decision Wheel -->
+                    <div class="tool-view" id="view-wheel">
+                        <div class="tool-view-header">
+                            <h2><i class="fa-solid fa-circle-notch"></i> Roda Keputusan Gabut</h2>
+                            <p>Tuliskan opsi apa saja yang membuatmu bimbang, masukkan ke dalam daftar, lalu putar
+                                rodanya!</p>
+                        </div>
+
+                        <div class="wheel-tool-layout">
+                            <div class="wheel-display-container glass-card">
+                                <div class="wheel-pointer">▼</div>
+                                <canvas id="decision-wheel-canvas" width="400" height="400"></canvas>
+                                <button id="spin-wheel-btn" class="btn btn-primary spin-btn-absolute">PUTAR!</button>
+                            </div>
+
+                            <div class="wheel-options-container glass-card">
+                                <h3>Daftar Pilihan</h3>
+                                <form id="add-option-form" class="inline-form">
+                                    <input type="text" id="new-option-input" placeholder="Contoh: Makan Ayam Geprek"
+                                        maxlength="25" required>
+                                    <button type="submit" class="btn btn-primary" aria-label="Tambah Opsi"><i
+                                            class="fa-solid fa-plus"></i></button>
+                                </form>
+                                <ul class="wheel-options-list" id="wheel-options-list">
+                                    <!-- Options listed here -->
+                                </ul>
+                                <div class="wheel-actions-panel">
+                                    <button id="reset-wheel-options" class="btn btn-outline btn-full"><i
+                                            class="fa-solid fa-undo"></i> Reset ke Default</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tool View 4: Cyberpunk Cipher -->
+                    <div class="tool-view" id="view-cipher">
+                        <div class="tool-view-header">
+                            <h2><i class="fa-solid fa-terminal"></i> Portal Sandi Cyberpunk</h2>
+                            <p>Gunakan portal ini untuk mengenkripsi pesan rahasia dengan kunci pengaman, atau
+                                membongkar sandi tersembunyi.</p>
+                        </div>
+
+                        <div class="cipher-layout glass-card">
+                            <div class="cipher-tab-nav">
+                                <button class="cipher-tab-btn active" id="cipher-tab-encrypt"
+                                    data-cipher-mode="encrypt"><i class="fa-solid fa-lock"></i> Enkripsi Pesan</button>
+                                <button class="cipher-tab-btn" id="cipher-tab-decrypt" data-cipher-mode="decrypt"><i
+                                        class="fa-solid fa-lock-open"></i> Dekripsi Pesan</button>
+                            </div>
+
+                            <div class="cipher-body">
+                                <div class="control-group">
+                                    <label for="cipher-input">Input Pesan</label>
+                                    <textarea id="cipher-input"
+                                        placeholder="Masukkan pesan rahasia atau kode sandi di sini..."
+                                        rows="4"></textarea>
+                                </div>
+                                <div class="cipher-controls-row">
+                                    <div class="control-group flex-1">
+                                        <label for="cipher-key">Kunci Rahasia (Password)</label>
+                                        <input type="text" id="cipher-key" placeholder="Contoh: GABUT123" value="KAFHA">
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="cipher-algo">Algoritma Cipher</label>
+                                        <select id="cipher-algo" class="custom-select">
+                                            <option value="vigenere">Vigenere Cipher (Paling Aman)</option>
+                                            <option value="caesar">Caesar Cipher (Sederhana)</option>
+                                            <option value="base64">Base64 (Standard Obfuscation)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="cipher-action-area">
+                                    <button id="process-cipher-btn" class="btn btn-primary btn-full"><i
+                                            class="fa-solid fa-gears"></i> Jalankan Enkripsi</button>
+                                </div>
+
+                                <div class="control-group result-group">
+                                    <label for="cipher-output">Output Hasil (<span
+                                            id="cipher-status">TERENKRIPSI</span>)</label>
+                                    <div class="output-textarea-wrapper">
+                                        <textarea id="cipher-output" readonly rows="4"
+                                            placeholder="Hasil pemrosesan sandi akan muncul di sini..."></textarea>
+                                        <button id="copy-cipher-output" class="btn btn-icon btn-copy"
+                                            aria-label="Copy Output" title="Copy Output">
+                                            <i class="fa-solid fa-copy"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact-section">
+            <div class="section-header">
+                <span class="section-tag">03. Hubungi Saya</span>
+                <h2>Kirim Pesan</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Info text -->
+                <div class="contact-info glass-card">
+                    <h3>Mari Terhubung!</h3>
+                    <p>Punya proyek menarik, kolaborasi robotika/IoT, atau sekadar ingin menyapa? Silakan kirimkan pesan
+                        Anda melalui formulir di samping. Saya akan berusaha membalasnya sesegera mungkin.</p>
+                    <ul class="contact-details">
+                        <li><i class="fa-solid fa-envelope"></i> <span>contact@kafha.dev</span></li>
+                        <li><i class="fa-solid fa-location-dot"></i> <span>Bekasi / Jakarta, Indonesia</span></li>
+                        <li><i class="fa-solid fa-clock"></i> <span>Waktu Respon: 24-48 Jam</span></li>
+                    </ul>
+                </div>
+
+                <!-- Form Card -->
+                <div class="contact-form-card glass-card">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <input type="text" id="form-name" required placeholder=" ">
+                            <label for="form-name">Nama Anda</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="form-email" required placeholder=" ">
+                            <label for="form-email">Email Anda</label>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="form-message" required placeholder=" " rows="5"></textarea>
+                            <label for="form-message">Pesan Anda</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full" id="submit-form-btn">
+                            <span class="btn-text">Kirim Pesan</span> <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; <span id="current-year">2026</span> <strong>GabutSphere</strong> oleh Kafha Maulia Sovamena.
+                Dibuat dengan <i class="fa-solid fa-heart heart-pulse"></i> & Vanilla JS.</p>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">CV</a>
+                <a href="#tools">Tools</a>
+                <a href="#contact">Hubungi</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals & Overlays -->
+    <!-- Alert/Notification Toast -->
+    <div id="toast" class="toast glass-panel">
+        <i class="fa-solid fa-circle-info toast-icon"></i>
+        <span class="toast-message" id="toast-message">Notifikasi</span>
+    </div>
+
+    <!-- Spin Wheel Win Modal -->
+    <div class="modal-overlay" id="modal-wheel-win">
+        <div class="modal-card glass-panel">
+            <div class="modal-icon"><i class="fa-solid fa-trophy"></i></div>
+            <h2>Hasil Keputusan!</h2>
+            <p class="modal-result-value" id="wheel-win-result">Makan Ayam Geprek</p>
+            <p>Roda keputusan telah menentukan takdir gabutmu kali ini!</p>
+            <button class="btn btn-primary" id="close-wheel-modal">Terima Takdir</button>
+        </div>
+    </div>
+
+    <!-- Contact Success Modal -->
+    <div class="modal-overlay" id="modal-contact-success">
+        <div class="modal-card glass-panel">
+            <div class="modal-icon success-accent"><i class="fa-solid fa-circle-check"></i></div>
+            <h2>Pesan Terkirim!</h2>
+            <p>Terima kasih telah menghubungi saya. Pesan Anda telah disimulasikan terkirim ke inbox Kafha Maulia
+                Sovamena.</p>
+            <button class="btn btn-primary" id="close-contact-modal">Kembali</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="cv-data.js"></script>
+    <script src="tools.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
